@@ -45,23 +45,7 @@ library(bestNormalize)
 library(VGAM)
 
 # Load data ----
-data <- read_csv("data/merged/merged_data_with_cbcl.csv")
-gender <- read.csv("data/raw/basic_demo_early_waves.csv", sep = ";") |>
-  select(id, Gender_child) |>
-  rename(sex = Gender_child)
-
-# Add gender info to main dataset ----
-# First harmonize join key type
-data <- data |>
-  mutate(ID = trimws(as.character(ID)))
-gender <- gender |>
-  mutate(ID = trimws(as.character(id)))
-data <- data|>
-  left_join(gender, by = "ID") |>
-  select(-id) # remove redundant id column
-
-# Save the updated dataset for future use
-write_csv(data, "data/merged/merged_data_with_gender_and_cbcl.csv")
+data <- read_csv("data/merged/merged_data_with_gender_and_cbcl.csv")
 
 # Set sink to capture all output in a text file ----
 sink("data/analysis/lms_output_cbcl.txt")
