@@ -256,6 +256,19 @@ write_csv(all_outlier_summaries, "data/analysis/all_outlier_summaries_anx.csv")
 
 # Get all unique outlier IDs across all models ----
 # Each model's result is already a list with unique outlier IDs across the different methods for that model, so we can just combine those lists and get unique IDs across all models
+
+# For the general emotion context, we can combine the outlier IDs from the H1 model, the H2 general model, and the H3 general model to get a unique set of outlier IDs for the general emotion context. This will give us insight into which observations are consistently identified as outliers across different models that focus on the general emotion context.
+all_outlier_ids_general <- unique(c(
+  results$all_outlier_ids,
+  results_h2_general$all_outlier_ids,
+  results_h3_general$all_outlier_ids
+))
+
+print(paste("Total unique outliers across all general models:", length(all_outlier_ids_general)))
+
+write_csv(tibble(ID = all_outlier_ids_general), "data/analysis/all_unique_outliers_general_anx.csv")
+
+# For completeness, also across all emotion contexts, we can combine all outlier IDs from all models and get the unique set of outlier IDs across everything. This will give us a comprehensive list of all unique outliers identified in any of the models.
 all_outlier_ids <- unique(c(
   results$all_outlier_ids,
   results_h2_general$all_outlier_ids,
