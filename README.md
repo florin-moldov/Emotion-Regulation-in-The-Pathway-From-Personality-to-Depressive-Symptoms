@@ -27,7 +27,7 @@ The files `.Rprofile` and `renv.lock`, and the `renv` folder contain the necessa
 
 ## Preregistration 
 
-The preregistration for this project can be found on the Open Science Framework platform at https://osf.io/3usyv/overview. The preregistration includes the research questions, hypotheses, and analysis plan for the project. All code can also be found there. 
+The preregistration for this project can be found on the Open Science Framework platform at https://osf.io/3usyv/overview. The preregistration includes the research questions, hypotheses, and analysis plan for the project. 
 
 ## Reproducibility
 Due to data sharing restrictions, the actual data used in this project cannot be shared publicly. However, all code necessary to reproduce the results in the paper is available in this repository. To run the analyses, you will need to follow the instructions provided in each script for data preparation and analysis. The code folders (and scripts) are designed to be run sequentially. If you have any questions or encounter any issues while running the code, please do not hesitate to reach out.
