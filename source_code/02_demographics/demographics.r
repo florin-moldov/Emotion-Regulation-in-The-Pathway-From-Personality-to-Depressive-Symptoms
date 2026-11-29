@@ -225,29 +225,6 @@ write.csv(safe_demographics_w11,
             quote = FALSE, 
             row.names = FALSE)
 
-# Overlap of participants across waves ----
-# To check the overlap of participants across waves,
-# we can look at the IDs in each wave (non-empty, non-missing)
-valid_ids_w6 <- safe_demographics_w6$ID[!is.na(safe_demographics_w6$ID) &
-                                          safe_demographics_w6$ID != ""]
-valid_ids_w10 <- safe_demographics_w10$ID[!is.na(safe_demographics_w10$ID) &
-                                            safe_demographics_w10$ID != ""]
-valid_ids_w11 <- safe_demographics_w11$ID[!is.na(safe_demographics_w11$ID) &
-                                            safe_demographics_w11$ID != ""]
-
-# Sample sizes for each wave
-cat("Sample size in W6:", length(valid_ids_w6), "\n") # 451
-cat("Sample size in W10:", length(valid_ids_w10), "\n") # 369
-cat("Sample size in W11:", length(valid_ids_w11), "\n") # 365
-
-# Find the number of IDs that are present in all three waves
-ids_all_waves <- Reduce(intersect, list(valid_ids_w6, valid_ids_w10,
-                                        valid_ids_w11))
-num_ids_all_waves <- length(ids_all_waves)
-cat("Number of IDs present in all three waves:", num_ids_all_waves, "\n")
-percent_attrition <- (1 - num_ids_all_waves / length(valid_ids_w6)) * 100
-cat("Percentage of attrition from W6 to W11:", percent_attrition, "%\n")
-
 # Descriptive plots and table ----
 # W6 ----
 # Highest education levels ----

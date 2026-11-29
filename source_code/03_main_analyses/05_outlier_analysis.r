@@ -129,10 +129,10 @@ fit_h1 <- lm(depression_score_yeo ~ extraversion + agreeableness +
 results <- perform_outlier_analysis(fit_h1, "H1")
 
 # Save the output 
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results$all_outlier_ids), "data/analysis/h1_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results$outlier_summary, "data/analysis/h1_outlier_summary.csv")
 
 # H2 models ----
@@ -143,10 +143,10 @@ fit_h2_general <- lm(depression_score_yeo ~ maladaptive_score +
 results_h2_general <- perform_outlier_analysis(fit_h2_general, "H2_General")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h2_general$all_outlier_ids), "data/analysis/h2_general_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h2_general$outlier_summary, "data/analysis/h2_general_outlier_summary.csv")
 
 # Sadness-specific ----
@@ -156,10 +156,10 @@ fit_h2_sadness <- lm(depression_score_yeo ~ sadness_maladaptive_score +
 results_h2_sadness <- perform_outlier_analysis(fit_h2_sadness, "H2_Sadness")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h2_sadness$all_outlier_ids), "data/analysis/h2_sadness_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h2_sadness$outlier_summary, "data/analysis/h2_sadness_outlier_summary.csv")
 
 # Anxiety-specific ----
@@ -169,10 +169,10 @@ fit_h2_anxiety <- lm(depression_score_yeo ~ anxiety_maladaptive_score +
 results_h2_anxiety <- perform_outlier_analysis(fit_h2_anxiety, "H2_Anxiety")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h2_anxiety$all_outlier_ids), "data/analysis/h2_anxiety_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h2_anxiety$outlier_summary, "data/analysis/h2_anxiety_outlier_summary.csv")
 
 # Anger-specific ----
@@ -182,10 +182,10 @@ fit_h2_anger <- lm(depression_score_yeo ~ anger_maladaptive_score +
 results_h2_anger <- perform_outlier_analysis(fit_h2_anger, "H2_Anger")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h2_anger$all_outlier_ids), "data/analysis/h2_anger_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h2_anger$outlier_summary, "data/analysis/h2_anger_outlier_summary.csv")
 
 # H3 models ----
@@ -195,10 +195,10 @@ fit_h3_general <- lm(cbind(maladaptive_score, adaptive_score_box) ~ extraversion
 results_h3_general <- perform_outlier_analysis(fit_h3_general, "H3_General")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h3_general$all_outlier_ids), "data/analysis/h3_general_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h3_general$outlier_summary, "data/analysis/h3_general_outlier_summary.csv")
 
 # Sadness-specific ----
@@ -207,10 +207,10 @@ fit_h3_sadness <- lm(cbind(sadness_maladaptive_score, sadness_adaptive_score_ord
 results_h3_sadness <- perform_outlier_analysis(fit_h3_sadness, "H3_Sadness")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h3_sadness$all_outlier_ids), "data/analysis/h3_sadness_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h3_sadness$outlier_summary, "data/analysis/h3_sadness_outlier_summary.csv")
 
 # Anxiety-specific ----
@@ -219,10 +219,10 @@ fit_h3_anxiety <- lm(cbind(anxiety_maladaptive_score, anxiety_adaptive_score_box
 results_h3_anxiety <- perform_outlier_analysis(fit_h3_anxiety, "H3_Anxiety")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h3_anxiety$all_outlier_ids), "data/analysis/h3_anxiety_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h3_anxiety$outlier_summary, "data/analysis/h3_anxiety_outlier_summary.csv")
 
 # Anger-specific ----
@@ -231,10 +231,10 @@ fit_h3_anger <- lm(cbind(anger_maladaptive_score, anger_adaptive_score_yeo) ~ ex
 results_h3_anger <- perform_outlier_analysis(fit_h3_anger, "H3_Anger")
 
 # Save the output
-# Outlier IDs
+# Outlier unique IDs
 write_csv(tibble(ID = results_h3_anger$all_outlier_ids), "data/analysis/h3_anger_outliers.csv")
 
-# Outlier summary
+# Outlier summary (NOT unique IDs, but counts of outliers per method)
 write_csv(results_h3_anger$outlier_summary, "data/analysis/h3_anger_outlier_summary.csv")
 
 # Combine all outlier summaries into a single table ----
