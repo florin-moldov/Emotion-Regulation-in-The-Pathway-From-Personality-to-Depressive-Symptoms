@@ -25,3 +25,9 @@ data/
 
 # Figures and plots
 reports/
+
+# Codebook documentation
+codebooks_documentation/
+
+# dependencies
+dependencies.R
